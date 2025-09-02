@@ -1,0 +1,69 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environments
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Test results
+*.log
+.cache/
+coverage.xml
+htmlcov/
+.pytest_cache/
+.coverage
+.tox/
+
+# Database (for local testing)
+*.sqlite3
+*.db
+*.db-journal
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+
+# Docker
+*.pid
+*.tar
+docker-compose.override.yml
+
+# Mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff / flake8 / linting
+ruff_cache/
+.flake8
+.nox/
+
+# PyInstaller
+*.spec
+dist/
+build/
+
+# Jupyter Notebooks (optional)
+.ipynb_checkpoints/
+
+# GitHub actions (optional local output)
+.github/workflows/*.log

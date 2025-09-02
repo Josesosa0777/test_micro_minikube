@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: banking-microservice  # nombre del deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: banking
+  template:
+    metadata:
+      labels:
+        app: banking
+    spec:
+      containers:
+        - name: banking
+          image: banking-microservice:latest  # imagen de Docker que se usará
+          imagePullPolicy: Never  # A veces es necesario especificar el imagePullPolicy como Never para imágenes locales en Minikube
+          ports:
+            - containerPort: 8000  # puerto que el contenedor expone
+          env:
+            - name: DATABASE_URL
+              value: postgresql://postgres:password@postgres:5432/bank
+          resources:
+            requests:  # recursos minimos que se requieren para el contenedor
+              memory: "128Mi"  # memoria minima requerida
+              cpu: "100m"  # cpu minima requerida
+            limits:  # recursos máximos que se limitan para el contenedor
+              memory: "256Mi"  # memoria maxima permitida
+              cpu: "200m"  # cpu maxima permitida
+          livenessProbe:  # probe para verificar si el contenedor está vivo
+            httpGet:
+              path: /docs
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /docs
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5

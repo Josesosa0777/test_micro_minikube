@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service  # Indica que se creará un servicio que expone los pods
+metadata:
+  name: banking-service  # nombre del servicio
+spec:
+  selector:
+    app: banking  # selector para seleccionar los pods que se van a exponer
+  ports:
+    - protocol: TCP  # protocolo de comunicación
+      port: 80  # puerto del Service dentro del cluster
+      targetPort: 8000  # puerto del pod al que se redirige el tráfico
+  type: LoadBalancer  # tipo de servicio a crear
